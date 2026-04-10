@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omar Nasser | Flutter Developer</title>
+    <meta
+      name="description"
+      content="Omar Nasser - Integrated software solutions for mobile applications using Flutter and Firebase."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="container nav">
+        <a href="#home" class="logo" aria-label="Go to home">omar nasser</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero section">
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <p class="hero-subtitle">Flutter Engineer & Developer</p>
+            <h1>Omar Nasser - Integrated software solutions for mobile apps.</h1>
+            <p class="hero-description">
+              Flutter engineer and developer specialized in building Android & iOS
+              applications with high efficiency and modern designs.
+            </p>
+            <div class="hero-actions">
+              <a href="#services" class="btn btn-primary">Explore Services</a>
+              <a href="#contact" class="btn btn-outline">Start Your Project</a>
+            </div>
+          </div>
+          <div class="hero-image-wrapper">
+            <div class="hero-image-ring"></div>
+            <img
+              src="assets/images/omar-profile-placeholder.svg"
+              alt="Omar Nasser profile photo"
+              class="hero-image"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about section">
+        <div class="container">
+          <h2>About</h2>
+          <p>
+            I deliver practical and fast mobile solutions with careful attention
+            to performance and user experience, ensuring a professional app that
+            meets your business goals.
+          </p>
+        </div>
+      </section>
+
+      <section id="services" class="services section">
+        <div class="container">
+          <h2>Services</h2>
+          <div class="services-grid">
+            <article class="service-card">
+              <i class="fa-brands fa-flutter service-icon" aria-hidden="true"></i>
+              <h3>Flutter App Development</h3>
+              <p>Building modern and high-performance mobile apps for Android and iOS.</p>
+            </article>
+            <article class="service-card">
+              <i class="fa-solid fa-database service-icon" aria-hidden="true"></i>
+              <h3>Firebase Database Integration</h3>
+              <p>Setting up Firebase and integrating databases with secure data handling.</p>
+            </article>
+            <article class="service-card">
+              <i class="fa-solid fa-wand-magic-sparkles service-icon" aria-hidden="true"></i>
+              <h3>UI/UX Experience Enhancement</h3>
+              <p>Designing clear and smooth interfaces focused on usability.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact section">
+        <div class="container contact-box">
+          <h2>Ready to Build Your Idea?</h2>
+          <p>Get in touch now to turn your idea into a complete mobile application.</p>
+          <a href="mailto:omar@example.com" class="btn btn-primary">Contact by Email</a>
+        </div>
+      </section>
+    </main>
+    <script>
+      const navLinks = document.querySelector(".nav-links");
+      const menuToggle = document.querySelector(".menu-toggle");
+      const sectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+      const sections = document.querySelectorAll("main section[id]");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      sectionLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+        });
+      });
+
+      // Arabic note: This keeps the active nav item synced with scroll position.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const activeId = entry.target.id;
+            sectionLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+            });
+          });
+        },
+        { threshold: 0.45 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>
